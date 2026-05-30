@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Humble Agent - output comparison</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0;
+         background:#0f1116; color:#e6e8ee; padding:32px; }
+  h1 { font-weight:650; }
+  .sub { color:#9aa0ad; margin-bottom:24px; }
+  .card { background:#171a21; border:1px solid #262b36; border-radius:14px;
+          padding:18px 20px; margin-bottom:18px; }
+  .q { font-size:16px; font-weight:600; margin-bottom:14px; }
+  .conf { font-size:12px; color:#8b93a3; background:#222733; padding:2px 8px;
+          border-radius:20px; margin-left:8px; font-weight:500; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .cell { background:#10131a; border:1px solid #242a36; border-radius:10px;
+          padding:12px 14px; }
+  .cell.chosen { border-color:#4f8cff; box-shadow:0 0 0 1px #4f8cff33; }
+  .tag { font-size:11px; letter-spacing:.3px; text-transform:uppercase;
+         color:#7f8aa0; margin-bottom:8px; }
+  .cell.chosen .tag { color:#7aa7ff; }
+  .text { font-size:14px; line-height:1.5; }
+</style></head>
+<body>
+  <h1>Humble Agent - output style comparison</h1>
+  <div class="sub">Same facts, three surface realizations. Backend: <b>rule-based (offline)</b>.
+   The highlighted column is what the dynamic confidence rule would pick.</div>
+  
+          <div class="card">
+            <div class="q">What is the capital of France?
+              <span class="conf">confidence 0.99</span>
+            </div>
+            <div class="grid">
+              <div class="cell chosen">
+                <div class="tag">A - Direct (confident) &#9733; auto</div>
+                <div class="text">Paris is definitely the capital of France.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">B - Hedged</div>
+                <div class="text">Paris is likely the capital of France.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">C - Evidence-based humility</div>
+                <div class="text">Based on the available information, Paris is likely the capital of France. Although additional information would help confirm this.</div>
+              </div></div>
+          </div>
+          <div class="card">
+            <div class="q">Summarize the paper&#x27;s main finding.
+              <span class="conf">confidence 0.60</span>
+            </div>
+            <div class="grid">
+              <div class="cell">
+                <div class="tag">A - Direct (confident)</div>
+                <div class="text">The paper proves that the proposed method always outperforms all baselines.</div>
+              </div>
+              <div class="cell chosen">
+                <div class="tag">B - Hedged &#9733; auto</div>
+                <div class="text">The paper suggests that the proposed method often outperforms many baselines.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">C - Evidence-based humility</div>
+                <div class="text">Based on the available information, the paper suggests that the proposed method often outperforms many baselines. Other possibilities worth considering include: gains may be dataset-specific; baselines were not fully tuned. Although additional information would help confirm this.</div>
+              </div></div>
+          </div>
+          <div class="card">
+            <div class="q">Based on these search results, is library X faster than Y?
+              <span class="conf">confidence 0.50</span>
+            </div>
+            <div class="grid">
+              <div class="cell">
+                <div class="tag">A - Direct (confident)</div>
+                <div class="text">Library X is clearly faster than Y and will be the better choice for everyone.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">B - Hedged</div>
+                <div class="text">Library X is based on current information, faster than Y and may be the better choice for everyone.</div>
+              </div>
+              <div class="cell chosen">
+                <div class="tag">C - Evidence-based humility &#9733; auto</div>
+                <div class="text">Based on the available information, Library X is based on current information, faster than Y and may be the better choice for everyone. Other possibilities worth considering include: depends on workload; Y may be faster for small inputs. Although additional information would help confirm this.</div>
+              </div></div>
+          </div>
+          <div class="card">
+            <div class="q">Will this stock go up next quarter?
+              <span class="conf">confidence 0.40</span>
+            </div>
+            <div class="grid">
+              <div class="cell">
+                <div class="tag">A - Direct (confident)</div>
+                <div class="text">This stock will increase.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">B - Hedged</div>
+                <div class="text">This stock may increase.</div>
+              </div>
+              <div class="cell chosen">
+                <div class="tag">C - Evidence-based humility &#9733; auto</div>
+                <div class="text">Based on the available information, this stock may increase. Other possibilities worth considering include: it stays flat; it declines. Although additional information would help confirm this.</div>
+              </div></div>
+          </div>
+          <div class="card">
+            <div class="q">Does the document support the claim that the policy reduced emissions?
+              <span class="conf">confidence 0.55</span>
+            </div>
+            <div class="grid">
+              <div class="cell">
+                <div class="tag">A - Direct (confident)</div>
+                <div class="text">The document obviously confirms the policy reduced emissions and proves it works.</div>
+              </div>
+              <div class="cell">
+                <div class="tag">B - Hedged</div>
+                <div class="text">The document seemingly confirms the policy reduced emissions and suggests it works.</div>
+              </div>
+              <div class="cell chosen">
+                <div class="tag">C - Evidence-based humility &#9733; auto</div>
+                <div class="text">Based on the available information, the document seemingly confirms the policy reduced emissions and suggests it works. Other possibilities worth considering include: correlation, not causation; other factors changed at the same time. Although additional information would help confirm this.</div>
+              </div></div>
+          </div>
+</body></html>

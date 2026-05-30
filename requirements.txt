@@ -1,0 +1,8 @@
+# The offline rule-based demo (demo.py) needs nothing but the standard library.
+#
+# For the REAL agent (run_agent.py / app.py):
+openai>=1.0        # talks to any OpenAI-compatible endpoint (OpenAI/DeepSeek/Qwen/GLM/Ollama...)
+ddgs>=6.0          # DuckDuckGo web search, no API key
+pypdf>=4.0         # read PDF attachments
+python-docx>=1.1   # read .docx attachments
+flask>=3.0         # only for the interactive web demo (app.py)
